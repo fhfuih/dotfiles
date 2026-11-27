@@ -7,6 +7,9 @@ $env:XDG_STATE_HOME = "$HOME/.local/state"
 $env:XDG_CACHE_HOME = "$HOME/.cache"
 $env:Path = "$HOME\.local\bin;$env:Path"
 
+# Other envs
+. "$env:XDG_CONFIG_HOME/pwsh/local.ps1"
+
 # Rust
 $env:Path = "$HOME/.cargo/bin;$env:Path"
 
