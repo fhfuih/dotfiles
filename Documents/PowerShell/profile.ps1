@@ -10,11 +10,10 @@ $env:Path = "$HOME\.local\bin;$env:Path"
 # Other envs
 . "$env:XDG_CONFIG_HOME/pwsh/local.ps1"
 
-# Rust
-$env:Path = "$HOME/.cargo/bin;$env:Path"
+# Development tools; Paths
+$env:Path = "$HOME/.cargo/bin;$env:Path" # Rust
 
-# Go
-$env:Path = "$env:Path;$HOME/go/bin"
+$env:Path = "$env:Path;$HOME/go/bin" # Go
 
 # Ruby
 if (Get-Command ruby -CommandType Application -ErrorAction SilentlyContinue) {
@@ -24,4 +23,8 @@ if (Get-Command ruby -CommandType Application -ErrorAction SilentlyContinue) {
     }
 }
 
-# JAVA_HOME: retain the Windows JDK/installer setting; macOS java_home does not apply.
+# JAVA_HOME: Windows already has JDK/installer settings
+
+# Interactive tools; Configs
+$env:RIO_CONFIG_HOME = Join-Path $env:XDG_CONFIG_HOME 'rio'
+

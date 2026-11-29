@@ -1,0 +1,87 @@
+[fonts]
+family = "Iosevka Term Curly Slab"
+size = 14
+
+# Match kitty.conf's symbol_map ranges. Rio 0.5.32 treats end as exclusive.
+symbol-map = [
+  # Seti-UI + Custom
+  { start = "E5FA", end = "E62C", font-family = "Symbols Nerd Font" },
+  # Devicons
+  { start = "E700", end = "E7C6", font-family = "Symbols Nerd Font" },
+  # Font Awesome and Font Awesome Extension
+  { start = "F000", end = "F2E1", font-family = "Symbols Nerd Font" },
+  { start = "E200", end = "E2AA", font-family = "Symbols Nerd Font" },
+  # Material Design Icons
+  { start = "F500", end = "FD47", font-family = "Symbols Nerd Font" },
+  # Weather
+  { start = "E300", end = "E3EC", font-family = "Symbols Nerd Font" },
+  # Octicons
+  { start = "F400", end = "F4A9", font-family = "Symbols Nerd Font" },
+  { start = "2665", end = "2666", font-family = "Symbols Nerd Font" },
+  { start = "26A1", end = "26A2", font-family = "Symbols Nerd Font" },
+  { start = "F27C", end = "F27D", font-family = "Symbols Nerd Font" },
+  # Powerline Symbols
+  { start = "E0A0", end = "E0A3", font-family = "Symbols Nerd Font" },
+  { start = "E0B0", end = "E0B4", font-family = "Symbols Nerd Font" },
+  # Powerline Extra Symbols
+  { start = "E0A3", end = "E0A4", font-family = "Symbols Nerd Font" },
+  { start = "E0B4", end = "E0C9", font-family = "Symbols Nerd Font" },
+  { start = "E0CA", end = "E0CB", font-family = "Symbols Nerd Font" },
+  { start = "E0CC", end = "E0D8", font-family = "Symbols Nerd Font" },
+  # IEC Power Symbols
+  { start = "23FB", end = "23FF", font-family = "Symbols Nerd Font" },
+  { start = "2B58", end = "2B59", font-family = "Symbols Nerd Font" },
+  # Font Logos
+  { start = "F300", end = "F382", font-family = "Symbols Nerd Font" },
+  # Pomicons
+  { start = "E000", end = "E00B", font-family = "Symbols Nerd Font" },
+  # Codicons
+  { start = "EA60", end = "EC1F", font-family = "Symbols Nerd Font" },
+]
+
+[bell]
+audio = false
+
+[navigation]
+mode = "Tab"
+hide-if-single = true
+use-split = true
+
+# Palette from kitty/current-theme.conf.
+[colors]
+background = "#0c1115"
+foreground = "#ffffff"
+cursor = "#6c6c6c"
+selection-background = "#bd2523"
+selection-foreground = "#0c1115"
+
+black = "#2e343c"
+red = "#bd0f2f"
+green = "#35a770"
+yellow = "#fb9435"
+blue = "#1f5872"
+magenta = "#bd2523"
+cyan = "#778397"
+white = "#ffffff"
+
+light-black = "#404a55"
+light-red = "#bd0f2f"
+light-green = "#49e998"
+light-yellow = "#fddf6e"
+light-blue = "#2a8bc1"
+light-magenta = "#ea4727"
+light-cyan = "#a0b6d3"
+light-white = "#ffffff"
+
+tabs = "#ffffff"
+tabs-active = "#eeeeee"
+bar = "#0a0e11"
+
+[bindings]
+keys = [
+  # Rio's zsh integration and other shells that emit OSC 133 supply prompt marks.
+  { key = "up", with = "alt", mode = "~alt", action = "ScrollToPrevPrompt" },
+  { key = "down", with = "alt", mode = "~alt", action = "ScrollToNextPrompt" },
+  { key = "F5", action = "SplitDown" },
+  { key = "F6", action = "SplitRight" },
+]

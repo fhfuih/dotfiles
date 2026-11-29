@@ -29,6 +29,12 @@
   # Zsh >= 5.1 is required.
   [[ $ZSH_VERSION == (5.<1->*|<6->.*) ]] || return
 
+  # The following (my selected) term apps doesn't offer local terminfo installation, so
+  # OSC 133 control sequences needs to be explicitly allowed
+  if [[ $TERM_PROGRAM == contour ]]; then
+    typeset -g POWERLEVEL9K_TERM_SHELL_INTEGRATION=true
+  fi
+
   # The list of segments shown on the left. Fill it with the most important segments.
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     # =========================[ Line #1 ]=========================
