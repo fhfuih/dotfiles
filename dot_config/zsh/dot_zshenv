@@ -10,4 +10,4 @@ if [[ -f  "$HOME/.config/sh/environment.sh" ]]; then
     source "$HOME/.config/sh/environment.sh"
 fi
 path=($path)
-fpath+=("$HOME/.zsh_completions")
+fpath+=("$XDG_DATA_HOME/zsh/site-functions" "$ZDOTDIR/completions")

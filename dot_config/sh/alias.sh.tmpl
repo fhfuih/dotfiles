@@ -2,6 +2,9 @@
 
 # File & System
 alias p="HTTP_PROXY=socks5://localhost:7890 HTTPS_PROXY=socks5://localhost:7890 ALL_PROXY=socks5://localhost:7890"
+function myip() {
+  curl https://myip.wtf/yaml | column -t -s $':'
+}
 
 # Term
 if command -v kitty >/dev/null 2>&1; then
