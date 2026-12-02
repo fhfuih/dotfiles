@@ -1,0 +1,12 @@
+working-dir = "{{ .chezmoi.homeDir }}"
+
+[shell]
+{{ if lookPath "pwsh" -}}
+program = "pwsh"
+{{- else -}}
+program = "powershell"
+{{- end }}
+args = ["-NoLogo"]
+
+{{ template "rio.toml" . -}}
+
