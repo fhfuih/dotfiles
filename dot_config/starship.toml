@@ -51,8 +51,9 @@ behind = '[⇣${count}](green) '
 stashed = '[*${count}](green) '
 untracked = '[?${count}](blue) '
 modified = '[!${count}](yellow) '
-staged = '[+${count}](yellow) '
 deleted = '[-${count}](red) '
+staged = '[+${count}](yellow) '
+renamed = '[»${count}](yellow) '
 
 [aws]
 symbol = " "
