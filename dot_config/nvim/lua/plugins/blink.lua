@@ -1,6 +1,7 @@
 return {
   {
     "saghen/blink.cmp",
+    version = "1.*",
     opts = function(_, opts)
       -- Configure nvim-cmp-like behavior
       -- See: https://github.com/hrsh7th/nvim-cmp/blob/main/lua/cmp/config/mapping.lua

@@ -3,7 +3,7 @@
     "lazyvim.plugins.extras.coding.mini-surround",
     "lazyvim.plugins.extras.lang.python",
     "lazyvim.plugins.extras.lang.typescript.oxc",
-    "lazyvim.plugins.extras.lang.typescript.tsgo"
+    "lazyvim.plugins.extras.lang.typescript.tsc"
   ],
   "install_version": 8,
   "news": {

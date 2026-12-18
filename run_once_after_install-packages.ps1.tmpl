@@ -1,0 +1,57 @@
+{{- $wingetPkgs := list -}}
+{{- $misePkgs := list -}}
+{{- if eq .chezmoi.os "windows" -}}
+{{-   range $name, $pkg := .packages -}}
+{{-     if hasKey $pkg "windows" -}}
+{{-       $osPkg := index $pkg "windows" -}}
+{{-       $pkgName := $name -}}
+{{-       if hasKey $osPkg "name" -}}
+{{-         $pkgName = $osPkg.name -}}
+{{-       end -}}
+{{-       if eq $osPkg.method "winget" -}}
+{{-         $wingetPkgs = append $wingetPkgs $pkgName -}}
+{{-       else if eq $osPkg.method "mise" -}}
+{{-         $misePkgs = append $misePkgs (printf "%s@latest" $pkgName) -}}
+{{-       end -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+
+{{- if and (eq .chezmoi.os "windows") (or $wingetPkgs $misePkgs) -}}
+$ErrorActionPreference = 'Stop'
+{{ if $wingetPkgs }}
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+    throw 'winget is not available. Please install App Installer from Microsoft Store.'
+}
+
+$wingetPackages = @(
+{{- range $wingetPkgs }}
+    '{{ . }}'
+{{- end }}
+)
+
+foreach ($pkg in $wingetPackages) {
+    Write-Host "Installing $pkg via winget..."
+    $wingetArgs = @(
+        'install'
+        '--silent'
+        '--accept-source-agreements'
+        '--accept-package-agreements'
+    )
+    if ($pkg -match '\.') {
+        $wingetArgs += @('--id', $pkg, '--exact')
+    } else {
+        $wingetArgs += $pkg
+    }
+
+    & winget @wingetArgs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "winget install '$pkg' exited with code $LASTEXITCODE"
+    }
+}
+{{ end -}}
+{{- if $misePkgs }}
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+mise use -g{{ range $misePkgs }} {{ . }}{{ end }}
+{{ end -}}
+{{- end -}}

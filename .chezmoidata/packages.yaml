@@ -13,6 +13,8 @@ packages:
       method: brew
     debian:
       method: apt
+    windows:
+      method: winget
   zsh:
     debian:
       method: apt
@@ -22,6 +24,9 @@ packages:
       method: brew
     debian:
       method: apt
+    windows:
+      method: winget
+      name: BurntSushi.ripgrep.MSVC
   ast-grep:
     darwin:
       method: brew
@@ -32,12 +37,16 @@ packages:
       method: brew
     debian:
       method: apt # > Debian 11 & Ubuntu 20.04
+    windows:
+      method: winget
   fd:
     darwin:
       method: brew
     debian:
       method: apt
       name: fd-find
+    windows:
+      method: winget
   fzf:
     darwin:
       method: brew
@@ -48,21 +57,29 @@ packages:
       method: brew
     debian:
       method: apt # > Ubuntu 23.04 & Debian 12
+    windows:
+      method: winget
   jq:
     darwin:
       method: brew
     debian:
       method: apt
+    windows:
+      method: winget
   tealdeer:
     darwin:
       method: brew
     debian:
       method: apt
+    windows:
+      method: winget
   zoxide:
     darwin:
       method: brew
     debian:
       method: mise
+    windows:
+      method: winget
   aichat:
     darwin:
       method: brew
@@ -112,17 +129,23 @@ packages:
       method: brew
     debian:
       method: mise
+    windows:
+      method: winget
   # dev
   ruff:
     darwin:
       method: brew
     debian:
       method: mise
+    windows:
+      method: winget
   uv:
     darwin:
       method: brew
     debian:
       method: mise
+    windows:
+      method: winget
   golang:
     darwin:
       method: brew
@@ -141,6 +164,8 @@ packages:
   chafa:
     debian:
       method: apt
+    windows:
+      method: winget
   # system tools
   laishulu/homebrew/macism:
     darwin:

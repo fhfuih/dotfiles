@@ -23,7 +23,7 @@ $profileInteractive = $Host.Name -eq 'ConsoleHost' -and
 
 if (-not $profileInteractive) { return }
 
-### ==========
+### ========== below are all sourced only if the shell is interactive ==========
 
 ### Helpers
 function global:reload { . $PROFILE.CurrentUserAllHosts; . $PROFILE.CurrentUserCurrentHost }
@@ -36,8 +36,11 @@ function private:Test-Command {
 }
 
 ### Shell interactivity
+
+# Prompt theme
 Invoke-Expression (&starship init powershell)
 
+# VI mode
 Set-PSReadLineOption -EditMode Vi
 # if (Get-Module -ListAvailable PSReadLinu) {
     # Import-Module PSReadLine
@@ -45,6 +48,7 @@ Set-PSReadLineOption -EditMode Vi
     # Set-PSReadLineOption -PredictionSource History # Native history suggestions and syntax highlighting
 # }
 
+# Default CLI tools
 foreach ($editor in 'nvim', 'vim', 'edit', 'nano', 'code') {
     if (Test-Command $editor) {
         $env:VISUAL = $editor
@@ -82,6 +86,17 @@ if (Test-Command gh) {
 
 if (Test-Command supabase) {
     (& supabase completion powershell | Out-String) | Invoke-Expression
+}
+
+# winget
+Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
+    param($wordToComplete, $commandAst, $cursorPosition)
+        [Console]::InputEncoding = [Console]::OutputEncoding = $OutputEncoding = [System.Text.Utf8Encoding]::new()
+        $Local:word = $wordToComplete.Replace('"', '""')
+        $Local:ast = $commandAst.ToString().Replace('"', '""')
+        winget complete --word="$Local:word" --commandline "$Local:ast" --position $cursorPosition | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
 }
 
 ### Non-auto-completion software setup
